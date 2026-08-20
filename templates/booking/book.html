@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Book — {{ lot.name }}{% endblock %}
+{% block content %}
+
+<div class="card" style="max-width:560px;margin:auto;">
+  <h2>Book {{ lot.name }}</h2>
+  <p class="meta">{{ lot.area }}, {{ lot.city }} · ₹ {{ lot.price_per_hour }} / hour</p>
+
+  <form method="post">
+    <label>Vehicle Number</label>
+    <input type="text" name="vehicle_no" placeholder="DL 01 AB 1234" required>
+
+    <label>Number of hours</label>
+    <input type="number" name="hours" min="1" max="24" value="2" required>
+
+    <label>Payment Method</label>
+    <select name="payment_method" required>
+      <option value="upi">UPI</option>
+      <option value="card">Credit / Debit Card</option>
+      <option value="wallet">Wallet</option>
+      <option value="netbanking">NetBanking</option>
+    </select>
+
+    <button class="btn success" type="submit">Pay & Confirm Booking</button>
+    <a class="btn secondary" href="{{ url_for('parking.detail', lot_id=lot.lot_id) }}">Cancel</a>
+  </form>
+</div>
+
+{% endblock %}

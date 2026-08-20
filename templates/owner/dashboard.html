@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Owner Dashboard{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>Welcome, {{ session.get('name') }}</h2>
+  <p>Manage your parking lots and view performance.</p>
+  <a class="btn success" href="{{ url_for('owner.add_lot') }}">+ Add a new parking lot</a>
+</div>
+
+<div class="card">
+  <h3>Performance overview</h3>
+  <table>
+    <tr><th>Total slots across all lots</th><td>{{ total_slots }}</td></tr>
+    <tr><th>Currently booked</th><td>{{ booked_slots }}</td></tr>
+    <tr><th>Utilization</th><td>{{ utilization|round(1) }}%</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>My parking lots</h3>
+  {% if lots %}
+    <table>
+      <tr><th>Name</th><th>Area</th><th>Slots</th><th>Price/hr</th><th>Actions</th></tr>
+      {% for l in lots %}
+        <tr>
+          <td>{{ l.name }}</td>
+          <td>{{ l.area }}, {{ l.city }}</td>
+          <td>{{ l.available_slots }}/{{ l.total_slots }}</td>
+          <td>₹ {{ l.price_per_hour }}</td>
+          <td>
+            <a class="btn" href="{{ url_for('parking.detail', lot_id=l.lot_id) }}">View</a>
+            <a class="btn secondary" href="{{ url_for('owner.edit_lot', lot_id=l.lot_id) }}">Edit</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>You haven't added any parking yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

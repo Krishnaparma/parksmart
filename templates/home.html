@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}ParkSmart — Find Parking Anywhere{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <h1>Find & book parking in seconds</h1>
+  <p>Search nearby lots, pay securely, and get an instant digital receipt.</p>
+  <p style="margin-top:24px;">
+    <a class="btn success" href="{{ url_for('parking.browse') }}">Browse Parking</a>
+    <a class="btn" href="{{ url_for('parking.nearby') }}">Parking Near Me</a>
+  </p>
+</section>
+
+<section class="card" style="margin-top:32px;">
+  <h2>Why ParkSmart?</h2>
+  <ul>
+    <li>🔍 <b>Smart search</b> by area, city, vehicle type & price</li>
+    <li>📍 <b>GPS-based</b> "parking near me" view</li>
+    <li>💳 <b>Secure payment</b> via UPI / Card / Wallet / NetBanking</li>
+    <li>🧾 <b>Instant digital receipt</b> on every booking</li>
+    <li>🅰️ Owner portal to list and manage your parking lot</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Featured Parking</h2>
+  {% if featured %}
+  <div class="lot-grid">
+    {% for lot in featured %}
+      <div class="lot-card">
+        <h3>{{ lot.name }}</h3>
+        <div class="meta">{{ lot.area }}, {{ lot.city }}</div>
+        <div class="meta">{{ lot.available_slots }}/{{ lot.total_slots }} slots free</div>
+        <div class="price">₹ {{ lot.price_per_hour }} / hour</div>
+        <p style="margin: 8px 0;">
+          {% for a in lot.amenities %}<span class="pill">{{ a }}</span>{% endfor %}
+        </p>
+        <a class="btn" href="{{ url_for('parking.detail', lot_id=lot.lot_id) }}">View & Book</a>
+      </div>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p>No parking listed yet. Be the first owner — <a href="{{ url_for('auth.register') }}?role=owner">register as owner</a>!</p>
+  {% endif %}
+</section>
+
+{% endblock %}

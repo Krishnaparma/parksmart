@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Browse Parking{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>Find parking</h2>
+  <form method="get">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:10px;align-items:end;">
+      <div>
+        <label>Area / City</label>
+        <input type="text" name="area" value="{{ q.area }}" placeholder="e.g. Saket" list="area-list" autocomplete="off">
+        <datalist id="area-list">
+          {% for s in suggestions %}<option value="{{ s }}">{% endfor %}
+        </datalist>
+      </div>
+      <div>
+        <label>City</label>
+        <input type="text" name="city" value="{{ q.city }}">
+      </div>
+      <div>
+        <label>Min slots</label>
+        <input type="number" name="min_slots" value="{{ q.min_slots }}" min="0">
+      </div>
+      <div>
+        <label>Max ₹ / hr</label>
+        <input type="number" name="max_price" value="{{ q.max_price }}" min="0" step="5">
+      </div>
+      <div>
+        <label>Vehicle</label>
+        <select name="vehicle_type">
+          <option value="">Any</option>
+          <option value="car"  {% if q.vehicle_type=='car' %}selected{% endif %}>Car</option>
+          <option value="bike" {% if q.vehicle_type=='bike' %}selected{% endif %}>Bike</option>
+          <option value="ev"   {% if q.vehicle_type=='ev' %}selected{% endif %}>EV</option>
+        </select>
+      </div>
+      <div><button class="btn" type="submit">Search</button></div>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>{{ lots|length }} parking lot(s) found</h2>
+  {% if lots %}
+    <div class="lot-grid">
+      {% for lot in lots %}
+        <div class="lot-card">
+          <h3>{{ lot.name }}</h3>
+          <div class="meta">{{ lot.area }}, {{ lot.city }}</div>
+          <div class="meta">📍 {{ lot.address }}</div>
+          <div class="meta">{{ lot.available_slots }}/{{ lot.total_slots }} slots · ⭐ {{ lot.rating }}</div>
+          <div class="price">₹ {{ lot.price_per_hour }} / hour</div>
+          <p>{% for a in lot.amenities %}<span class="pill">{{ a }}</span>{% endfor %}</p>
+          <a class="btn" href="{{ url_for('parking.detail', lot_id=lot.lot_id) }}">View & Book</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No parking matches your filters. Try clearing them.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

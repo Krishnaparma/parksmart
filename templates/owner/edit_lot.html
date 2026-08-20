@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ lot.name }}{% endblock %}
+{% block content %}
+
+<div class="card" style="max-width:520px;margin:auto;">
+  <h2>Edit {{ lot.name }}</h2>
+  <p class="meta">{{ lot.area }}, {{ lot.city }}</p>
+  <form method="post">
+    <label>Total slots</label>
+    <input type="number" name="total_slots" value="{{ lot.total_slots }}" min="1" required>
+    <label>₹ per hour</label>
+    <input type="number" name="price_per_hour" value="{{ lot.price_per_hour }}" step="1" min="1" required>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn secondary" href="{{ url_for('owner.dashboard') }}">Cancel</a>
+  </form>
+</div>
+
+{% endblock %}

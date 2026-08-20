@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;">
+  <h1>404</h1>
+  <p>That parking spot doesn't exist (yet).</p>
+  <a class="btn" href="{{ url_for('home') }}">Go home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register — ParkSmart{% endblock %}
+{% block content %}
+<div class="card" style="max-width:480px;margin:auto;">
+  <h2>Create an account</h2>
+  <div class="tabs">
+    <a class="{{ 'active' if role=='customer' else '' }}" href="{{ url_for('auth.register', role='customer') }}">Customer</a>
+    <a class="{{ 'active' if role=='owner' else '' }}" href="{{ url_for('auth.register', role='owner') }}">Parking Owner</a>
+  </div>
+  <form method="post">
+    <label>Full name</label>
+    <input type="text" name="name" required>
+    <label>Email</label>
+    <input type="email" name="email" required>
+    <label>Phone</label>
+    <input type="tel" name="phone" required>
+    <label>Password</label>
+    <input type="password" name="password" required minlength="6">
+    <input type="hidden" name="role" value="{{ role }}">
+    <button class="btn success" type="submit">Create account</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('auth.login', role=role) }}">Login</a></p>
+</div>
+{% endblock %}

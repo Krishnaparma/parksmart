@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Parking Near Me — ParkSmart{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>Parking near you</h2>
+  <p>Showing results around coordinates <b>{{ lat }}, {{ lon }}</b> (New Delhi by default — change URL params ?lat=&lon=).</p>
+  {% if lots %}
+    <div class="lot-grid">
+      {% for lot, dist in lots %}
+        <div class="lot-card">
+          <h3>{{ lot.name }}</h3>
+          <div class="meta">{{ dist|round(2) }} km away</div>
+          <div class="meta">{{ lot.area }}, {{ lot.city }}</div>
+          <div class="price">₹ {{ lot.price_per_hour }} / hour</div>
+          <a class="btn" href="{{ url_for('parking.detail', lot_id=lot.lot_id) }}">View</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No parking found nearby.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

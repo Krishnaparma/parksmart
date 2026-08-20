@@ -1,0 +1,77 @@
+/* ParkSmart — application styles */
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; background: #f5f7fb; color: #1f2937; }
+a { color: #0d6efd; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topnav { background: linear-gradient(90deg, #0d6efd, #6610f2); color: #fff; padding: 12px 28px;
+         display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+.topnav .brand { font-size: 1.3em; font-weight: bold; color: #fff; }
+.topnav a { color: #fff; margin-left: 18px; }
+.topnav .right { display: flex; align-items: center; gap: 14px; }
+
+.container { max-width: 1100px; margin: 28px auto; padding: 0 20px; }
+
+.card { background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.05);
+        margin-bottom: 22px; }
+.btn  { display: inline-block; padding: 10px 18px; background: #0d6efd; color: #fff;
+        border-radius: 8px; border: 0; cursor: pointer; font-weight: 500; }
+.btn:hover { background: #0b5ed7; text-decoration: none; }
+.btn.secondary { background: #6c757d; }
+.btn.success { background: #198754; }
+.btn.danger  { background: #dc3545; }
+
+input[type=text], input[type=email], input[type=password], input[type=number],
+input[type=tel], select, textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid #d0d7e2; border-radius: 8px; margin: 6px 0 14px; font-size: 1em;
+}
+label { font-weight: 500; }
+
+.lot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.lot-card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 12px rgba(0,0,0,.05);
+            transition: transform .15s; }
+.lot-card:hover { transform: translateY(-4px); }
+.lot-card h3 { margin: 0 0 6px; }
+.lot-card .price { color: #198754; font-weight: bold; font-size: 1.1em; }
+.lot-card .meta { color: #555; font-size: .9em; margin-bottom: 8px; }
+.lot-card .pill { display: inline-block; padding: 2px 8px; background: #e7f1ff; color: #0d6efd;
+                  border-radius: 10px; font-size: .78em; margin-right: 4px; }
+
+.flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }
+.flash.success { background: #d1e7dd; color: #0a3622; }
+.flash.danger  { background: #f8d7da; color: #842029; }
+.flash.warning { background: #fff3cd; color: #664d03; }
+.flash.info    { background: #cff4fc; color: #055160; }
+
+.hero { background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+        color: #fff; padding: 64px 24px; border-radius: 16px; text-align: center; }
+.hero h1 { font-size: 2.4em; margin: 0 0 12px; }
+.hero p  { font-size: 1.1em; opacity: .9; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+th { background: #f1f5f9; }
+
+.tabs { display: flex; gap: 6px; margin-bottom: 20px; }
+.tabs a { padding: 8px 16px; border-radius: 8px; background: #e7eaf0; color: #1f2937; }
+.tabs a.active { background: #0d6efd; color: #fff; }
+
+/* ---------- Mobile responsive (PWA) ---------- */
+@media (max-width: 768px) {
+  .topnav { padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
+  .topnav .brand { font-size: 1.15em; }
+  .topnav .right { gap: 8px; flex-wrap: wrap; }
+  .topnav a { margin-left: 0; font-size: .92em; padding: 4px 8px; background: rgba(255,255,255,.12); border-radius: 6px; }
+  .container { margin: 14px auto; padding: 0 12px; }
+  .card { padding: 16px; }
+  .hero { padding: 40px 18px; }
+  .hero h1 { font-size: 1.6em; }
+  .hero p  { font-size: 1em; }
+  .lot-grid { grid-template-columns: 1fr; gap: 12px; }
+  table { font-size: .88em; }
+  th, td { padding: 8px 6px; }
+  .btn { padding: 12px 16px; font-size: 1em; width: 100%; text-align: center; }
+}
+
+/* Safe area for notched phones */
+body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }

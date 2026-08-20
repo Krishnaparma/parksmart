@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>My Bookings</h2>
+  {% if bookings %}
+    <table>
+      <tr><th>Booking ID</th><th>Lot</th><th>Vehicle</th><th>Hours</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+      {% for b in bookings %}
+        <tr>
+          <td>{{ b.booking_id }}</td>
+          <td>{{ b.lot_name }}</td>
+          <td>{{ b.vehicle_no }}</td>
+          <td>{{ b.hours }}</td>
+          <td>� {{ b.amount }}</td>
+          <td>
+            {% if b.status == 'PAID' %}<span style="color:#198754;font-weight:bold;">PAID</span>
+            {% elif b.status == 'CONFIRMED' %}<span style="color:#0d6efd;">CONFIRMED</span>
+            {% else %}<span style="color:#dc3545;">{{ b.status }}</span>{% endif %}
+          </td>
+          <td>
+            {% if b.status in ['PAID','CONFIRMED'] %}
+              <a class="btn" href="{{ url_for('booking.receipt', booking_id=b.booking_id) }}">Receipt</a>
+              <form style="display:inline;" method="post" action="{{ url_for('booking.cancel', booking_id=b.booking_id) }}">
+                <button class="btn danger" type="submit">Cancel</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>You haven't booked any parking yet. <a href="{{ url_for('parking.browse') }}">Browse parking</a></p>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ lot.name }} — ParkSmart{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>{{ lot.name }}</h2>
+  <p class="meta">{{ lot.area }}, {{ lot.city }} · 📍 {{ lot.address }}</p>
+  <p class="price">₹ {{ lot.price_per_hour }} / hour</p>
+  <p>Vehicle type: <b>{{ lot.vehicle_type }}</b> · Slots free: <b>{{ lot.available_slots }}/{{ lot.total_slots }}</b></p>
+  <p>{% for a in lot.amenities %}<span class="pill">{{ a }}</span>{% endfor %}</p>
+
+  {% if session.get('uid') and session.get('role') == 'customer' %}
+    {% if lot.available_slots > 0 %}
+      <a class="btn success" href="{{ url_for('booking.book', lot_id=lot.lot_id) }}">Book this lot</a>
+    {% else %}
+      <button class="btn secondary" disabled>Full — waitlist only</button>
+    {% endif %}
+  {% elif not session.get('uid') %}
+    <a class="btn" href="{{ url_for('auth.login', role='customer') }}">Login to book</a>
+  {% endif %}
+</div>
+
+{% if nearest %}
+<div class="card">
+  <h3>Other parking lots nearby</h3>
+  <div class="lot-grid">
+    {% for nl, dist in nearest %}
+      <div class="lot-card">
+        <h4>{{ nl.name }}</h4>
+        <div class="meta">{{ dist|round(2) }} km away · {{ nl.area }}</div>
+        <div class="price">₹ {{ nl.price_per_hour }} / hour</div>
+        <a class="btn" href="{{ url_for('parking.detail', lot_id=nl.lot_id) }}">View</a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login — ParkSmart{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:auto;">
+  <h2>Login</h2>
+  <div class="tabs">
+    <a class="{{ 'active' if role=='customer' else '' }}" href="{{ url_for('auth.login', role='customer') }}">Customer</a>
+    <a class="{{ 'active' if role=='owner' else '' }}" href="{{ url_for('auth.login', role='owner') }}">Parking Owner</a>
+  </div>
+  <form method="post">
+    <label>Email</label>
+    <input type="email" name="email" required>
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <input type="hidden" name="role" value="{{ role }}">
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <p>New here? <a href="{{ url_for('auth.register', role=role) }}">Create an account</a></p>
+  <p style="background:#f1f5f9; padding:10px; border-radius:6px; font-size:.85em;">
+    <b>Demo logins:</b><br>
+    Customer — aarav@example.com / demo123<br>
+    Owner — priya@example.com / demo123
+  </p>
+</div>
+{% endblock %}
